@@ -41,10 +41,19 @@ export const WEDDING_DATA = {
   events: [
     {
       id: "bride-party",
-      title: "Tiệc cưới nhà gái",
-      timeWeekday: "10:30 - Chủ Nhật",
-      date: "21.02.2027",
-      lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
+      title: "Nhà gái",
+      reception: {
+        label: "Tiệc cưới",
+        timeWeekday: "17:00 - Thứ Bảy",
+        date: "20.02.2027",
+        lunarDate: "(Tức ngày 15 tháng 01 năm Đinh Mùi)",
+      },
+      ceremony: {
+        label: "Lễ thành hôn",
+        timeWeekday: "10:30 - Chủ Nhật",
+        date: "21.02.2027",
+        lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
+      },
       venuePrefix: "Trung tâm tiệc cưới",
       venueScript: "Royal Palace",
       venueSuffix: "",
@@ -53,10 +62,19 @@ export const WEDDING_DATA = {
     },
     {
       id: "groom-party",
-      title: "TIỆC cưới nhà trai",
-      timeWeekday: "11:00 - Chủ Nhật",
-      date: "21.02.2027",
-      lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
+      title: "Nhà trai",
+      reception: {
+        label: "Tiệc cưới",
+        timeWeekday: "17:00 - Thứ Bảy",
+        date: "20.02.2027",
+        lunarDate: "(Tức ngày 15 tháng 01 năm Đinh Mùi)",
+      },
+      ceremony: {
+        label: "Lễ thành hôn",
+        timeWeekday: "11:00 - Chủ Nhật",
+        date: "21.02.2027",
+        lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
+      },
       venuePrefix: "",
       venueScript: "AQua Jardin",
       venueSuffix: "Trung tâm yến tiệc và hội nghị",
@@ -99,11 +117,18 @@ export const WEDDING_DATA = {
   dressCode: ["#6B0D13", "#9D1C24", "#C60D27", "#F8F8F8", "#E4D9C7", "#F7E6CA"],
   audioUrl:
     "https://media.cocohappii.com/songs/4f4c9cb4-f541-4ab8-82dd-1c6a2b1badee.mp3",
-  giftQr: {
-    header: "Cô dâu Thu Hà",
-    qrImage:
-      "https://media.cocohappii.com/qr_codes/0fa15a1f-f8ea-4a03-a6c4-9e4cd456a349_bride.png?t=639311337992298660",
-  },
+  giftQrs: [
+    {
+      header: "Chú rể Thế Quyền",
+      qrImage:
+        "https://media.cocohappii.com/qr_codes/7c38a3a5-257b-4b1e-8493-1e9a972f4da6_groom.png?t=639307698991040910",
+    },
+    {
+      header: "Cô dâu Thu Hà",
+      qrImage:
+        "https://media.cocohappii.com/qr_codes/0fa15a1f-f8ea-4a03-a6c4-9e4cd456a349_bride.png?t=639311337992298660",
+    },
+  ],
   initialComments: [
     {
       id: "1",

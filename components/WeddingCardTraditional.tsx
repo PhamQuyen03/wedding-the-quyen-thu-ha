@@ -14,7 +14,6 @@ import {
   Fingerprint,
 } from "lucide-react";
 import { WEDDING_DATA_TRADITIONAL } from "@/data/weddingDataTraditional";
-import { CommentItem } from "@/data/weddingData";
 import OpeningSidesCenter from "@/components/OpeningSidesCenter";
 import TemplateSwitcher from "@/components/TemplateSwitcher";
 
@@ -58,13 +57,6 @@ export default function WeddingCardTraditional() {
   const [sliderIdx, setSliderIdx] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const [comments, setComments] = useState<CommentItem[]>(
-    WEDDING_DATA_TRADITIONAL.initialComments
-  );
-  const [fullname, setFullname] = useState("");
-  const [message, setMessage] = useState("");
-  const [toast, setToast] = useState<string | null>(null);
-
   useEffect(() => {
     if (!isCardOpened) {
       document.body.style.overflow = "hidden";
@@ -75,17 +67,6 @@ export default function WeddingCardTraditional() {
       document.body.style.overflow = "";
     };
   }, [isCardOpened]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("wedding_comments_qh_mau3");
-    if (saved) {
-      try {
-        setComments(JSON.parse(saved));
-      } catch {
-        // ignore
-      }
-    }
-  }, []);
 
   useEffect(() => {
     const target = new Date(WEDDING_DATA_TRADITIONAL.hero.targetIso).getTime();
@@ -140,32 +121,6 @@ export default function WeddingCardTraditional() {
         setIsPlaying(false);
       }
     }
-  };
-
-  const showToast = (text: string) => {
-    setToast(text);
-    setTimeout(() => setToast(null), 3000);
-  };
-
-  const handleSubmitComment = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!fullname.trim() || !message.trim()) {
-      showToast("Vui lòng nhập đầy đủ tên và lời chúc nhé!");
-      return;
-    }
-    const now = new Date();
-    const newComment: CommentItem = {
-      id: String(Date.now()),
-      fullname: fullname.trim(),
-      timestamp: `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`,
-      content: message.trim(),
-    };
-    const updated = [newComment, ...comments];
-    setComments(updated);
-    localStorage.setItem("wedding_comments_qh_mau3", JSON.stringify(updated));
-    setFullname("");
-    setMessage("");
-    showToast("Lời chúc của bạn đã được gửi thành công!");
   };
 
   return (
@@ -402,39 +357,81 @@ export default function WeddingCardTraditional() {
             ))}
           </div>
 
-          {/* Event Box Lễ thành hôn */}
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mt-9 rounded-2xl bg-white p-6 border border-[#9c302d]/20 shadow-sm"
-          >
-            <div className="font-serif-wedding text-2xl font-bold uppercase tracking-[0.15em] text-[#9c302d]">
-              {WEDDING_DATA_TRADITIONAL.ceremony.title}
-            </div>
-            <div className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
-              {WEDDING_DATA_TRADITIONAL.ceremony.timeWeekday}
-            </div>
+          {/* Event Box Nhà trai & Nhà gái */}
+          <div className="mt-9 flex flex-col gap-6">
+            {WEDDING_DATA_TRADITIONAL.ceremony.events.map((ev) => (
+              <motion.div
+                key={ev.id}
+                variants={fadeInUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="rounded-2xl bg-white border border-[#9c302d]/20 shadow-sm overflow-hidden pb-6"
+              >
+                <div className="bg-[#9c302d] text-white py-2.5 px-4 uppercase tracking-[0.2em] text-sm font-semibold">
+                  {ev.sideLabel}
+                </div>
 
-            <div className="mt-4 flex items-center justify-center gap-4 text-[#9c302d] font-serif-wedding">
-              <div className="text-sm font-semibold tracking-wider">
-                {WEDDING_DATA_TRADITIONAL.ceremony.month}
-              </div>
-              <div className="w-px h-10 bg-[#9c302d]/35" />
-              <div className="text-5xl font-bold leading-none">
-                {WEDDING_DATA_TRADITIONAL.ceremony.day}
-              </div>
-              <div className="w-px h-10 bg-[#9c302d]/35" />
-              <div className="text-sm font-semibold tracking-wider">
-                {WEDDING_DATA_TRADITIONAL.ceremony.year}
-              </div>
-            </div>
+                <div className="px-6 pt-5 flex flex-col gap-5">
+                  {[ev.reception, ev.ceremony].map((item, itemIdx) => (
+                    <React.Fragment key={item.title}>
+                      {itemIdx > 0 && (
+                        <div className="mx-auto w-24 h-px bg-[#9c302d]/20" />
+                      )}
+                      <div>
+                        <div className="font-serif-wedding text-2xl font-bold uppercase tracking-[0.15em] text-[#9c302d]">
+                          {item.title}
+                        </div>
+                        <div className="mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
+                          {item.timeWeekday}
+                        </div>
 
-            <div className="mt-3 text-sm italic text-neutral-600">
-              ({WEDDING_DATA_TRADITIONAL.ceremony.lunarDate})
-            </div>
-          </motion.div>
+                        <div className="mt-3 flex items-center justify-center gap-4 text-[#9c302d] font-serif-wedding">
+                          <div className="text-sm font-semibold tracking-wider">
+                            {item.month}
+                          </div>
+                          <div className="w-px h-9 bg-[#9c302d]/35" />
+                          <div className="text-4xl font-bold leading-none">
+                            {item.day}
+                          </div>
+                          <div className="w-px h-9 bg-[#9c302d]/35" />
+                          <div className="text-sm font-semibold tracking-wider">
+                            {item.year}
+                          </div>
+                        </div>
+
+                        <div className="mt-2.5 text-sm italic text-neutral-600">
+                          ({item.lunarDate})
+                        </div>
+                      </div>
+                    </React.Fragment>
+                  ))}
+
+                  <div className="mx-auto w-24 h-px bg-[#9c302d]/20" />
+
+                  <div>
+                    <div className="text-base font-bold text-neutral-900">
+                      {ev.venue}
+                    </div>
+                    <div className="mt-1 text-sm text-neutral-700">
+                      {ev.address}
+                    </div>
+                    <div className="mt-4">
+                      <a
+                        href={ev.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-[#9c302d] hover:bg-[#7f2320] text-white text-sm font-medium px-6 py-2 rounded-full shadow-sm transition"
+                      >
+                        <MapPin className="w-4 h-4" />
+                        Xem chỉ đường
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
 
           {/* Mini Calendar Tháng 2/2027 */}
           <motion.div
@@ -461,6 +458,7 @@ export default function WeddingCardTraditional() {
             </div>
             <div className="grid grid-cols-7 gap-y-2.5 pt-3 text-sm">
               {FEB_2027_DAYS.map((day, idx) => {
+                const isReceptionDay = day === 20;
                 const isWeddingDay = day === 21;
                 return (
                   <div
@@ -474,6 +472,12 @@ export default function WeddingCardTraditional() {
                           {day}
                         </span>
                       </div>
+                    ) : isReceptionDay ? (
+                      <div className="w-8 h-8 rounded-full border border-dashed border-[#e8c682] bg-white/10 flex items-center justify-center">
+                        <span className="text-xs font-bold text-[#e8c682]">
+                          {day}
+                        </span>
+                      </div>
                     ) : (
                       <span className={day ? "opacity-90" : "opacity-0"}>
                         {day ?? "."}
@@ -482,6 +486,16 @@ export default function WeddingCardTraditional() {
                   </div>
                 );
               })}
+            </div>
+            <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-center gap-4 text-[11px] text-[#e8c682]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full border border-dashed border-[#e8c682] bg-white/10 inline-block" />
+                20.02: Tiệc cưới (17:00)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Heart className="w-3 h-3 text-[#e8c682] fill-[#e8c682]" />
+                21.02: Lễ thành hôn
+              </span>
             </div>
           </motion.div>
 
@@ -527,15 +541,36 @@ export default function WeddingCardTraditional() {
             <h2 className="font-serif-wedding text-2xl font-bold uppercase tracking-[0.14em] text-[#9c302d]">
               {WEDDING_DATA_TRADITIONAL.location.title}
             </h2>
-            <div className="mt-3 text-lg font-bold text-neutral-900">
-              {WEDDING_DATA_TRADITIONAL.location.venue}
-            </div>
-            <div className="mt-1 text-sm text-neutral-700">
-              {WEDDING_DATA_TRADITIONAL.location.address}
+
+            <div className="mt-6 flex flex-col gap-6">
+              {WEDDING_DATA_TRADITIONAL.location.venues.map((v) => (
+                <div
+                  key={v.id}
+                  className="rounded-2xl bg-[#fbf6f0] border border-[#9c302d]/15 p-5"
+                >
+                  <div className="text-lg font-bold text-neutral-900">
+                    {v.venue}
+                  </div>
+                  <div className="mt-1 text-sm text-neutral-700">
+                    {v.address}
+                  </div>
+                  <div className="mt-4">
+                    <a
+                      href={v.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-[#9c302d] hover:bg-[#7f2320] text-white text-sm font-medium px-6 py-2 rounded-full shadow-sm transition"
+                    >
+                      <MapPin className="w-4 h-4" />
+                      Xem chỉ đường
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
 
             {/* Nhúng Google Maps iframe */}
-            <div className="mt-5 rounded-2xl overflow-hidden shadow-md border border-[#9c302d]/20 bg-neutral-100">
+            <div className="mt-6 rounded-2xl overflow-hidden shadow-md border border-[#9c302d]/20 bg-neutral-100">
               <iframe
                 src={WEDDING_DATA_TRADITIONAL.location.embedUrl}
                 width="100%"
@@ -546,18 +581,6 @@ export default function WeddingCardTraditional() {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Bản đồ địa điểm tổ chức"
               />
-            </div>
-
-            <div className="mt-5">
-              <a
-                href={WEDDING_DATA_TRADITIONAL.location.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-[#9c302d] hover:bg-[#7f2320] text-white text-sm font-medium px-7 py-2.5 rounded-full shadow-md transition animate-pulse"
-              >
-                <MapPin className="w-4 h-4" />
-                Xem chỉ đường
-              </a>
             </div>
           </motion.div>
         </section>
@@ -665,68 +688,7 @@ export default function WeddingCardTraditional() {
           </motion.div>
         </section>
 
-        {/* ================= 7. SỔ LƯU BÚT ================= */}
-        <section className="py-14 px-6 bg-[#f6ece0]">
-          <div className="text-center mb-6">
-            <h2 className="font-script-1 text-5xl text-[#9c302d]">
-              Sổ lưu bút
-            </h2>
-            <p className="mt-2 text-sm text-neutral-700">
-              Cảm ơn bạn rất nhiều vì đã gửi những lời chúc mừng tốt đẹp nhất đến
-              đám cưới của chúng tôi!
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmitComment} className="space-y-3">
-            <input
-              type="text"
-              value={fullname}
-              onChange={(e) => setFullname(e.target.value)}
-              placeholder="Nhập tên của bạn*"
-              maxLength={200}
-              className="w-full rounded-lg border border-[#9c302d]/25 bg-white px-4 py-2.5 text-sm focus:border-[#9c302d] focus:outline-none"
-            />
-            <textarea
-              rows={3}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Nhập lời chúc của bạn*"
-              maxLength={1000}
-              className="w-full rounded-lg border border-[#9c302d]/25 bg-white px-4 py-2.5 text-sm focus:border-[#9c302d] focus:outline-none resize-none"
-            />
-            <div className="text-center pt-1">
-              <button
-                type="submit"
-                className="bg-[#9c302d] hover:bg-[#7f2320] text-white text-sm font-medium px-8 py-2.5 rounded-full shadow transition cursor-pointer"
-              >
-                Gửi lời chúc
-              </button>
-            </div>
-          </form>
-
-          <div className="mt-8 space-y-3 max-h-[340px] overflow-y-auto pr-1">
-            {comments.map((c) => (
-              <div
-                key={c.id}
-                className="rounded-xl bg-white p-4 border border-[#9c302d]/15 shadow-xs"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-sm text-[#9c302d]">
-                    {c.fullname}
-                  </span>
-                  <span className="text-[11px] text-neutral-400">
-                    {c.timestamp}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-sm text-neutral-700 leading-relaxed">
-                  {c.content}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ================= 8. THANK YOU FOOTER (WITH PHOTO BG) ================= */}
+        {/* ================= 7. THANK YOU FOOTER (WITH PHOTO BG) ================= */}
         <footer
           className="relative h-[420px] flex flex-col items-center justify-end pb-14 px-6 text-center text-white bg-cover bg-center"
           style={{
@@ -790,7 +752,7 @@ export default function WeddingCardTraditional() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl max-w-sm w-full p-6 text-center relative shadow-2xl"
+              className="bg-white rounded-2xl max-w-md w-full p-6 text-center relative shadow-2xl max-h-[85vh] overflow-y-auto"
             >
               <button
                 type="button"
@@ -802,14 +764,20 @@ export default function WeddingCardTraditional() {
               <h3 className="font-serif-wedding text-2xl font-bold text-[#9c302d]">
                 Quà cưới
               </h3>
-              <p className="mt-2 font-medium text-neutral-700">
-                {WEDDING_DATA_TRADITIONAL.gift.header}
-              </p>
-              <img
-                src={WEDDING_DATA_TRADITIONAL.gift.qrImage}
-                alt="QR Mừng cưới"
-                className="w-60 h-60 object-contain mx-auto mt-3 rounded-lg border p-2"
-              />
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {WEDDING_DATA_TRADITIONAL.gifts.map((item) => (
+                  <div key={item.header}>
+                    <p className="font-medium text-sm text-neutral-700">
+                      {item.header}
+                    </p>
+                    <img
+                      src={item.qrImage}
+                      alt={`QR Mừng cưới ${item.header}`}
+                      className="w-48 h-48 object-contain mx-auto mt-2 rounded-lg border p-2"
+                    />
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </motion.div>
         )}
@@ -870,19 +838,6 @@ export default function WeddingCardTraditional() {
         )}
       </AnimatePresence>
 
-      {/* TOAST */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-neutral-900 text-white text-sm px-5 py-2.5 rounded-full shadow-xl whitespace-nowrap"
-          >
-            {toast}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </main>
   );
 }

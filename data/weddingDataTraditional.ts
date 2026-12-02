@@ -38,18 +38,71 @@ export const WEDDING_DATA_TRADITIONAL = {
       "https://media.cocohappii.com/thumbnails/7c38a3a5-257b-4b1e-8493-1e9a972f4da6/e00c45ab-7d76-4a66-9c3b-58d14756ab53.jpg",
       "https://media.cocohappii.com/thumbnails/7c38a3a5-257b-4b1e-8493-1e9a972f4da6/5dbf5f27-5493-4cd8-ac44-8c8c7e017231.jpg",
     ],
-    title: "Lễ thành hôn",
-    timeWeekday: "VÀO LÚC: 09h30 - Chủ Nhật",
-    month: "THÁNG 2",
-    day: "21",
-    year: "2027",
-    lunarDate: "Tức ngày 16 tháng 01 năm Đinh Mùi",
+    events: [
+      {
+        id: "groom",
+        sideLabel: "Nhà trai",
+        reception: {
+          title: "Tiệc cưới",
+          timeWeekday: "VÀO LÚC: 17h00 - Thứ Bảy",
+          month: "THÁNG 2",
+          day: "20",
+          year: "2027",
+          lunarDate: "Tức ngày 15 tháng 01 năm Đinh Mùi",
+        },
+        ceremony: {
+          title: "Lễ thành hôn",
+          timeWeekday: "VÀO LÚC: 09h30 - Chủ Nhật",
+          month: "THÁNG 2",
+          day: "21",
+          year: "2027",
+          lunarDate: "Tức ngày 16 tháng 01 năm Đinh Mùi",
+        },
+        venue: "Tư gia nhà trai",
+        address: "Thôn Thượng Khuông - Xã Kẻ Sặt - TP. Hải Phòng",
+        mapUrl: "https://maps.app.goo.gl/zBqFphPXwk3jgzSW9",
+      },
+      {
+        id: "bride",
+        sideLabel: "Nhà gái",
+        reception: {
+          title: "Tiệc cưới",
+          timeWeekday: "VÀO LÚC: 17h00 - Thứ Bảy",
+          month: "THÁNG 2",
+          day: "20",
+          year: "2027",
+          lunarDate: "Tức ngày 15 tháng 01 năm Đinh Mùi",
+        },
+        ceremony: {
+          title: "Lễ thành hôn",
+          timeWeekday: "VÀO LÚC: 10h30 - Chủ Nhật",
+          month: "THÁNG 2",
+          day: "21",
+          year: "2027",
+          lunarDate: "Tức ngày 16 tháng 01 năm Đinh Mùi",
+        },
+        venue: "Tư gia nhà gái",
+        address: "Số 282 Đà Nẵng, Ngô Quyền, Hải Phòng",
+        mapUrl: "https://maps.app.goo.gl/CELYyVti8ktnG84q7",
+      },
+    ],
   },
   location: {
     title: "Địa điểm tổ chức",
-    venue: "Tư gia nhà trai",
-    address: "Thôn Thượng Khuông - Xã Kẻ Sặt - TP. Hải Phòng",
-    mapUrl: "https://maps.app.goo.gl/zBqFphPXwk3jgzSW9",
+    venues: [
+      {
+        id: "groom",
+        venue: "Tư gia nhà trai",
+        address: "Thôn Thượng Khuông - Xã Kẻ Sặt - TP. Hải Phòng",
+        mapUrl: "https://maps.app.goo.gl/zBqFphPXwk3jgzSW9",
+      },
+      {
+        id: "bride",
+        venue: "Tư gia nhà gái",
+        address: "Số 282 Đà Nẵng, Ngô Quyền, Hải Phòng",
+        mapUrl: "https://maps.app.goo.gl/CELYyVti8ktnG84q7",
+      },
+    ],
     embedUrl:
       "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3343.2792994850083!2d106.1554871!3d20.9277589!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDU1JzM5LjkiTiAxMDbCsDA5JzE5LjgiRQ!5e1!3m2!1svi!2s!4v1776356184813!5m2!1svi!2s",
   },
@@ -68,11 +121,18 @@ export const WEDDING_DATA_TRADITIONAL = {
     (file) =>
       `https://media.cocohappii.com/optimized/7c38a3a5-257b-4b1e-8493-1e9a972f4da6/${file}`
   ),
-  gift: {
-    header: "Chú rể Thế Quyền",
-    qrImage:
-      "https://media.cocohappii.com/qr_codes/7c38a3a5-257b-4b1e-8493-1e9a972f4da6_groom.png?t=639307698991040910",
-  },
+  gifts: [
+    {
+      header: "Chú rể Thế Quyền",
+      qrImage:
+        "https://media.cocohappii.com/qr_codes/7c38a3a5-257b-4b1e-8493-1e9a972f4da6_groom.png?t=639307698991040910",
+    },
+    {
+      header: "Cô dâu Thu Hà",
+      qrImage:
+        "https://media.cocohappii.com/qr_codes/0fa15a1f-f8ea-4a03-a6c4-9e4cd456a349_bride.png?t=639311337992298660",
+    },
+  ],
   thankyou: {
     bgImage:
       "https://media.cocohappii.com/optimized/7c38a3a5-257b-4b1e-8493-1e9a972f4da6/549c118b-4930-45b2-8b30-ed19ef5da70e.jpg",

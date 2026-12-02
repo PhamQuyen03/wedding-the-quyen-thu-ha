@@ -84,7 +84,7 @@ export default function OpeningSidesPink({
               initial={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.72 }}
               transition={{ duration: 0.45 }}
-              className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
+              className="absolute inset-0 flex items-center justify-center pointer-events-none"
             >
               <div className="relative flex items-center justify-center">
                 <span className="absolute w-28 h-28 rounded-full bg-[#ad616d]/20 animate-ping" />
@@ -106,14 +106,14 @@ export default function OpeningSidesPink({
                     </span>
                   </div>
                 </button>
-              </div>
 
-              <div className="mt-7 flex flex-col items-center">
-                <div className="text-[#8c4652] font-serif-wedding text-base tracking-[0.14em] uppercase font-semibold bg-[#fdf6f7]/95 px-4 py-1 rounded-full shadow-xs border border-[#ad616d]/20">
-                  Chạm để mở thiệp
-                </div>
-                <div className="mt-2.5 text-[#ad616d] animate-bounce">
-                  <Pointer className="w-6 h-6" />
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-10 flex flex-col items-center whitespace-nowrap">
+                  <div className="text-[#8c4652] font-serif-wedding text-base tracking-[0.14em] uppercase font-semibold bg-[#fdf6f7]/95 px-4 py-1 rounded-full shadow-xs border border-[#ad616d]/20">
+                    Chạm để mở thiệp
+                  </div>
+                  <div className="mt-2.5 text-[#ad616d] animate-bounce">
+                    <Pointer className="w-6 h-6" />
+                  </div>
                 </div>
               </div>
             </motion.div>

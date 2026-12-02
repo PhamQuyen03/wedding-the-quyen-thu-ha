@@ -33,16 +33,58 @@ export const WEDDING_DATA_PINK = {
       "https://media.cocohappii.com/thumbnails/e042c227-0634-45d5-a46f-cbdbd7147a18/0a15d943-bf73-4c4c-821c-c7f5926448bd.jpg",
     groomPhoto:
       "https://media.cocohappii.com/thumbnails/e042c227-0634-45d5-a46f-cbdbd7147a18/4fc249e4-a27f-4beb-b360-71d6b346a366.jpg",
-    eventTitlePrefix: "Lễ vu quy được tổ chức",
-    timeText: "17 giờ 30 phút",
-    weekday: "Chủ Nhật",
-    month: "THÁNG 02",
-    day: "21",
-    year: "NĂM 2027",
-    lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
-    venue: "Tư gia nhà gái",
-    address: "Số 282 Đà Nẵng, Ngô Quyền, Hải Phòng",
-    mapUrl: "https://maps.app.goo.gl/CELYyVti8ktnG84q7",
+    events: [
+      {
+        id: "bride",
+        sideLabel: "Nhà gái",
+        reception: {
+          titlePrefix: "Tiệc cưới được tổ chức",
+          timeText: "17 giờ 00 phút",
+          weekday: "Thứ Bảy",
+          month: "THÁNG 02",
+          day: "20",
+          year: "NĂM 2027",
+          lunarDate: "(Tức ngày 15 tháng 01 năm Đinh Mùi)",
+        },
+        ceremony: {
+          titlePrefix: "Lễ thành hôn được tổ chức",
+          timeText: "17 giờ 30 phút",
+          weekday: "Chủ Nhật",
+          month: "THÁNG 02",
+          day: "21",
+          year: "NĂM 2027",
+          lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
+        },
+        venue: "Tư gia nhà gái",
+        address: "Số 282 Đà Nẵng, Ngô Quyền, Hải Phòng",
+        mapUrl: "https://maps.app.goo.gl/CELYyVti8ktnG84q7",
+      },
+      {
+        id: "groom",
+        sideLabel: "Nhà trai",
+        reception: {
+          titlePrefix: "Tiệc cưới được tổ chức",
+          timeText: "17 giờ 00 phút",
+          weekday: "Thứ Bảy",
+          month: "THÁNG 02",
+          day: "20",
+          year: "NĂM 2027",
+          lunarDate: "(Tức ngày 15 tháng 01 năm Đinh Mùi)",
+        },
+        ceremony: {
+          titlePrefix: "Lễ thành hôn được tổ chức",
+          timeText: "09 giờ 30 phút",
+          weekday: "Chủ Nhật",
+          month: "THÁNG 02",
+          day: "21",
+          year: "NĂM 2027",
+          lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
+        },
+        venue: "Tư gia nhà trai",
+        address: "Thôn Thượng Khuông - Xã Kẻ Sặt - TP. Hải Phòng",
+        mapUrl: "https://maps.app.goo.gl/zBqFphPXwk3jgzSW9",
+      },
+    ],
   },
   timeline: {
     headerPhoto:
@@ -92,8 +134,18 @@ export const WEDDING_DATA_PINK = {
   },
   audioUrl:
     "https://media.cocohappii.com/songs/9bca7d98-5ef0-4658-95b1-eccce5f1cbc8.mp3",
-  giftQr:
-    "https://media.cocohappii.com/qr_codes/e042c227-0634-45d5-a46f-cbdbd7147a18.jpg?t=639214527514482690",
+  giftQrs: [
+    {
+      header: "Chú rể Thế Quyền",
+      qrImage:
+        "https://media.cocohappii.com/qr_codes/7c38a3a5-257b-4b1e-8493-1e9a972f4da6_groom.png?t=639307698991040910",
+    },
+    {
+      header: "Cô dâu Thu Hà",
+      qrImage:
+        "https://media.cocohappii.com/qr_codes/0fa15a1f-f8ea-4a03-a6c4-9e4cd456a349_bride.png?t=639311337992298660",
+    },
+  ],
   initialComments: [
     {
       id: "p1",
