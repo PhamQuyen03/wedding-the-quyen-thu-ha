@@ -8,6 +8,10 @@
 }
 
 :root {
+  --font-sans: "Be Vietnam Pro", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script-1: "Great Vibes", cursive;
+  --font-script-2: "Alex Brush", cursive;
   --primary-red: #83040d;
   --deep-red: #6b0d13;
   --cream-bg: #fbf8f4;

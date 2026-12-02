@@ -8,8 +8,8 @@ export interface CommentItem {
 export const WEDDING_DATA = {
   groom: {
     name: "Thế Quyền",
-    father: "Trần Công Nguyên",
-    mother: "Lê Thị Hồng",
+    father: "Phạm Văn Lành",
+    mother: "Nguyễn Thị Na",
     photo1:
       "https://media.cocohappii.com/thumbnails/ab16f1f9-2cbe-490a-853d-97a216a2c327/14acba16-8099-4796-8638-b00a89478d69.jpg",
     photo2:
@@ -17,8 +17,8 @@ export const WEDDING_DATA = {
   },
   bride: {
     name: "Thu Hà",
-    father: "Nguyễn Mạnh Hà",
-    mother: "Phạm Thị Thuý Vân",
+    father: "Phạm Đức Độ",
+    mother: "Vũ Thị Thoa",
     photo1:
       "https://media.cocohappii.com/thumbnails/ab16f1f9-2cbe-490a-853d-97a216a2c327/c23edcf7-9a6d-4449-baca-50b9723d41da.jpg",
     photo2:
@@ -26,8 +26,8 @@ export const WEDDING_DATA = {
   },
   hero: {
     eyebrow: "We're getting married!",
-    dateDisplay: "21.12.2026",
-    targetIso: "2026-12-21T18:00:00+07:00",
+    dateDisplay: "21.02.2027",
+    targetIso: "2027-02-21T11:00:00+07:00",
     bgImage:
       "https://media.cocohappii.com/optimized/ab16f1f9-2cbe-490a-853d-97a216a2c327/a8450b93-bf97-40b3-8986-bd78c0dbdef6.jpg",
   },
@@ -42,9 +42,9 @@ export const WEDDING_DATA = {
     {
       id: "bride-party",
       title: "Tiệc cưới nhà gái",
-      timeWeekday: "10:30 - Thứ Hai",
-      date: "26.09.2026",
-      lunarDate: "(Tức ngày 16 tháng 8 năm Bính Ngọ)",
+      timeWeekday: "10:30 - Chủ Nhật",
+      date: "21.02.2027",
+      lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
       venuePrefix: "Trung tâm tiệc cưới",
       venueScript: "Royal Palace",
       venueSuffix: "",
@@ -54,9 +54,9 @@ export const WEDDING_DATA = {
     {
       id: "groom-party",
       title: "TIỆC cưới nhà trai",
-      timeWeekday: "11:00 - Thứ Ba",
-      date: "22.12.2026",
-      lunarDate: "(Tức ngày 16 tháng 8 năm Bính Ngọ)",
+      timeWeekday: "11:00 - Chủ Nhật",
+      date: "21.02.2027",
+      lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
       venuePrefix: "",
       venueScript: "AQua Jardin",
       venueSuffix: "Trung tâm yến tiệc và hội nghị",

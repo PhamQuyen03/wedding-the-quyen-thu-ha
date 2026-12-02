@@ -33,12 +33,12 @@ const fadeInRight = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.75, ease: "easeOut" as const } },
 };
 
-const DEC_2026_DAYS: (number | null)[] = [
-  null, 1, 2, 3, 4, 5, 6,
-  7, 8, 9, 10, 11, 12, 13,
-  14, 15, 16, 17, 18, 19, 20,
-  21, 22, 23, 24, 25, 26, 27,
-  28, 29, 30, 31, null, null, null,
+// Lịch tháng 2/2027 (Ngày 1 rơi vào Thứ Hai, tháng có 28 ngày)
+const FEB_2027_DAYS: (number | null)[] = [
+  1, 2, 3, 4, 5, 6, 7,
+  8, 9, 10, 11, 12, 13, 14,
+  15, 16, 17, 18, 19, 20, 21,
+  22, 23, 24, 25, 26, 27, 28,
 ];
 
 export default function WeddingCard() {
@@ -65,7 +65,7 @@ export default function WeddingCard() {
   const [toast, setToast] = useState<string | null>(null);
 
   const [rsvpName, setRsvpName] = useState("");
-  const [rsvpSide, setRsvpSide] = useState("Nhà gái (26.09.2026)");
+  const [rsvpSide, setRsvpSide] = useState("Nhà gái (21.02.2027)");
   const [rsvpStatus, setRsvpStatus] = useState("Chắc chắn tham dự");
   const [rsvpGuests, setRsvpGuests] = useState("1");
 
@@ -639,7 +639,7 @@ export default function WeddingCard() {
           </div>
         </section>
 
-        {/* 7. MINI CALENDAR (DEC 2026) */}
+        {/* 7. MINI CALENDAR (FEB 2027) */}
         <section className="py-14 px-6 bg-[#83040d] text-white text-center">
           <motion.div
             variants={fadeInUp}
@@ -647,8 +647,8 @@ export default function WeddingCard() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <div className="tracking-[0.35em] text-sm opacity-80">2026</div>
-            <div className="font-script-1 text-5xl mt-1 mb-6">December</div>
+            <div className="tracking-[0.35em] text-sm opacity-80">2027</div>
+            <div className="font-script-1 text-5xl mt-1 mb-6">February</div>
 
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
               <div className="grid grid-cols-7 gap-1 text-xs font-semibold uppercase opacity-80 pb-3 border-b border-white/15">
@@ -657,7 +657,7 @@ export default function WeddingCard() {
                 ))}
               </div>
               <div className="grid grid-cols-7 gap-y-3 pt-3 text-sm">
-                {DEC_2026_DAYS.map((day, idx) => {
+                {FEB_2027_DAYS.map((day, idx) => {
                   const isWeddingDay = day === 21;
                   return (
                     <div
@@ -927,8 +927,8 @@ export default function WeddingCard() {
                     onChange={(e) => setRsvpSide(e.target.value)}
                     className="w-full rounded-lg border px-3.5 py-2.5 focus:border-[#83040d] focus:outline-none"
                   >
-                    <option>Nhà gái (26.09.2026)</option>
-                    <option>Nhà trai (22.12.2026)</option>
+                    <option>Nhà gái (21.02.2027)</option>
+                    <option>Nhà trai (21.02.2027)</option>
                     <option>Cả hai tiệc</option>
                   </select>
                   <select

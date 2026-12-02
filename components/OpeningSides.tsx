@@ -37,7 +37,7 @@ export default function OpeningSides({ isOpen, onOpen }: OpeningSidesProps) {
                   Save The Date
                 </div>
                 <div className="font-serif-wedding text-lg tracking-[0.2em] text-[#83040d] mt-1 font-semibold">
-                  21.12.2026
+                  21.02.2027
                 </div>
               </div>
             </motion.div>

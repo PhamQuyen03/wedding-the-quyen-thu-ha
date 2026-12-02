@@ -36,14 +36,12 @@ const fadeInRight = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.75, ease: "easeOut" as const } },
 };
 
-// Lịch tháng 11/2026 (Ngày 1 rơi vào Chủ Nhật)
-const NOV_2026_DAYS: (number | null)[] = [
-  null, null, null, null, null, null, 1,
-  2, 3, 4, 5, 6, 7, 8,
-  9, 10, 11, 12, 13, 14, 15,
-  16, 17, 18, 19, 20, 21, 22,
-  23, 24, 25, 26, 27, 28, 29,
-  30, null, null, null, null, null, null,
+// Lịch tháng 2/2027 (Ngày 1 rơi vào Thứ Hai, tháng có 28 ngày)
+const FEB_2027_DAYS: (number | null)[] = [
+  1, 2, 3, 4, 5, 6, 7,
+  8, 9, 10, 11, 12, 13, 14,
+  15, 16, 17, 18, 19, 20, 21,
+  22, 23, 24, 25, 26, 27, 28,
 ];
 
 export default function WeddingCardPink() {
@@ -246,7 +244,7 @@ export default function WeddingCardPink() {
           </motion.div>
         </section>
 
-        {/* ================= 3. MINI CALENDAR (NOV 2026) ================= */}
+        {/* ================= 3. MINI CALENDAR (FEB 2027) ================= */}
         <section className="py-12 px-6 bg-[#ad616d] text-white text-center">
           <motion.div
             variants={fadeInUp}
@@ -255,7 +253,7 @@ export default function WeddingCardPink() {
             viewport={{ once: true }}
           >
             <div className="font-serif-wedding uppercase tracking-[0.3em] text-sm opacity-90 mb-1">
-              November 2026
+              February 2027
             </div>
 
             <div className="mt-4 bg-white/12 backdrop-blur-xs rounded-2xl p-4 border border-white/20">
@@ -265,8 +263,8 @@ export default function WeddingCardPink() {
                 ))}
               </div>
               <div className="grid grid-cols-7 gap-y-2.5 pt-3 text-sm">
-                {NOV_2026_DAYS.map((day, idx) => {
-                  const isWeddingDay = day === 4;
+                {FEB_2027_DAYS.map((day, idx) => {
+                  const isWeddingDay = day === 21;
                   return (
                     <div
                       key={idx}
@@ -294,6 +292,49 @@ export default function WeddingCardPink() {
 
         {/* ================= 4. CEREMONY & EVENTS ================= */}
         <section className="py-14 px-5 text-center bg-paper-texture">
+          {/* Thông tin gia đình 2 bên */}
+          <div className="mb-9 grid grid-cols-2 gap-3.5 text-[13px]">
+            <motion.div
+              variants={fadeInLeft}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="rounded-xl bg-white/90 p-3.5 border border-[#ad616d]/20 shadow-xs space-y-1"
+            >
+              <div className="font-serif-wedding font-bold uppercase tracking-wider text-[#ad616d] mb-1">
+                Nhà trai
+              </div>
+              <div className="text-neutral-800">
+                <span className="text-neutral-500">Ông: </span>
+                {WEDDING_DATA_PINK.family.groom.father}
+              </div>
+              <div className="text-neutral-800">
+                <span className="text-neutral-500">Bà: </span>
+                {WEDDING_DATA_PINK.family.groom.mother}
+              </div>
+            </motion.div>
+
+            <motion.div
+              variants={fadeInRight}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="rounded-xl bg-white/90 p-3.5 border border-[#ad616d]/20 shadow-xs space-y-1"
+            >
+              <div className="font-serif-wedding font-bold uppercase tracking-wider text-[#ad616d] mb-1">
+                Nhà gái
+              </div>
+              <div className="text-neutral-800">
+                <span className="text-neutral-500">Ông: </span>
+                {WEDDING_DATA_PINK.family.bride.father}
+              </div>
+              <div className="text-neutral-800">
+                <span className="text-neutral-500">Bà: </span>
+                {WEDDING_DATA_PINK.family.bride.mother}
+              </div>
+            </motion.div>
+          </div>
+
           <motion.h3
             variants={fadeInUp}
             initial="hidden"

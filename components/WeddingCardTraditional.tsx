@@ -33,13 +33,12 @@ const fadeInRight = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.75, ease: "easeOut" as const } },
 };
 
-// Lịch tháng 4/2026 (Ngày 1 rơi vào Thứ 4)
-const APR_2026_DAYS: (number | null)[] = [
-  null, null, 1, 2, 3, 4, 5,
-  6, 7, 8, 9, 10, 11, 12,
-  13, 14, 15, 16, 17, 18, 19,
-  20, 21, 22, 23, 24, 25, 26,
-  27, 28, 29, 30, null, null, null,
+// Lịch tháng 2/2027 (Ngày 1 rơi vào Thứ Hai, tháng có 28 ngày)
+const FEB_2027_DAYS: (number | null)[] = [
+  1, 2, 3, 4, 5, 6, 7,
+  8, 9, 10, 11, 12, 13, 14,
+  15, 16, 17, 18, 19, 20, 21,
+  22, 23, 24, 25, 26, 27, 28,
 ];
 
 export default function WeddingCardTraditional() {
@@ -437,7 +436,7 @@ export default function WeddingCardTraditional() {
             </div>
           </motion.div>
 
-          {/* Mini Calendar Tháng 4/2026 */}
+          {/* Mini Calendar Tháng 2/2027 */}
           <motion.div
             variants={fadeInUp}
             initial="hidden"
@@ -447,11 +446,11 @@ export default function WeddingCardTraditional() {
           >
             <div className="flex items-center justify-between px-2 mb-4">
               <span className="font-serif-wedding text-xl font-semibold tracking-wider">
-                Tháng 4
+                Tháng 2
               </span>
               <Heart className="w-6 h-6 text-[#e8c682] fill-[#e8c682] animate-heartbeat" />
               <span className="font-serif-wedding text-xl font-semibold tracking-wider">
-                2026
+                2027
               </span>
             </div>
 
@@ -461,8 +460,8 @@ export default function WeddingCardTraditional() {
               ))}
             </div>
             <div className="grid grid-cols-7 gap-y-2.5 pt-3 text-sm">
-              {APR_2026_DAYS.map((day, idx) => {
-                const isWeddingDay = day === 25;
+              {FEB_2027_DAYS.map((day, idx) => {
+                const isWeddingDay = day === 21;
                 return (
                   <div
                     key={idx}

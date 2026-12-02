@@ -11,9 +11,19 @@ export const WEDDING_DATA_PINK = {
     titleLine1: "Quyết định bên nhau",
     titleLine2: "trọn đời.",
     subtitle: "Save the date",
-    date: "04.11.2026",
+    date: "21.02.2027",
     couplePhoto:
       "https://media.cocohappii.com/optimized/e042c227-0634-45d5-a46f-cbdbd7147a18/e52803c9-091e-4e58-8242-e0e941106749.jpg",
+  },
+  family: {
+    groom: {
+      father: "Phạm Văn Lành",
+      mother: "Nguyễn Thị Na",
+    },
+    bride: {
+      father: "Phạm Đức Độ",
+      mother: "Vũ Thị Thoa",
+    },
   },
   ceremony: {
     introTitle: "Thân mời tới dự lễ cưới thân mật\ncủa chúng tôi",
@@ -25,11 +35,11 @@ export const WEDDING_DATA_PINK = {
       "https://media.cocohappii.com/thumbnails/e042c227-0634-45d5-a46f-cbdbd7147a18/4fc249e4-a27f-4beb-b360-71d6b346a366.jpg",
     eventTitlePrefix: "Lễ vu quy được tổ chức",
     timeText: "17 giờ 30 phút",
-    weekday: "Thứ Tư",
-    month: "THÁNG 11",
-    day: "4",
-    year: "NĂM 2026",
-    lunarDate: "(Tức ngày 26 tháng 9 năm Bính Ngọ)",
+    weekday: "Chủ Nhật",
+    month: "THÁNG 02",
+    day: "21",
+    year: "NĂM 2027",
+    lunarDate: "(Tức ngày 16 tháng 01 năm Đinh Mùi)",
     venue: "Tư gia nhà gái",
     address: "Số 282 Đà Nẵng, Ngô Quyền, Hải Phòng",
     mapUrl: "https://maps.app.goo.gl/CELYyVti8ktnG84q7",
@@ -37,7 +47,7 @@ export const WEDDING_DATA_PINK = {
   timeline: {
     headerPhoto:
       "https://media.cocohappii.com/optimized/e042c227-0634-45d5-a46f-cbdbd7147a18/231a315c-9334-48aa-ae52-9e128a8dfb9c.jpg",
-    targetIso: "2026-11-04T17:30:00+07:00",
+    targetIso: "2027-02-21T17:30:00+07:00",
     items: [
       {
         id: "tl-1",

@@ -56,17 +56,17 @@ function CenterEmblemSvg({ side }: { side: "left" | "right" }) {
         囍
       </text>
 
-      {/* Tên cô dâu chú rể căn đối xứng qua trục giữa để không bị cắt chữ */}
+      {/* Chữ lồng Q ♥ H căn đối xứng tuyệt đối qua trục giữa */}
       <text
-        x="108"
-        y="174"
-        textAnchor="end"
+        x="100"
+        y="175"
+        textAnchor="middle"
         fill="#fae7b5"
-        fontSize="11.5"
-        letterSpacing="2"
+        fontSize="16"
         fontFamily="serif"
+        fontWeight="600"
       >
-        QUYỀN
+        Q
       </text>
       <text
         x="120"
@@ -79,15 +79,15 @@ function CenterEmblemSvg({ side }: { side: "left" | "right" }) {
         ♥
       </text>
       <text
-        x="132"
-        y="174"
-        textAnchor="start"
+        x="140"
+        y="175"
+        textAnchor="middle"
         fill="#fae7b5"
-        fontSize="11.5"
-        letterSpacing="2"
+        fontSize="16"
         fontFamily="serif"
+        fontWeight="600"
       >
-        HÀ
+        H
       </text>
     </svg>
   );
