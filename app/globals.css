@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-script-1: var(--font-script-1);
+  --font-script-2: var(--font-script-2);
+}
+
+:root {
+  --primary-red: #83040d;
+  --deep-red: #6b0d13;
+  --cream-bg: #fbf8f4;
+  --slide-card-color: #fff8ed;
+  --primary-pink: #ad616d;
+  --deep-pink: #8f4a55;
+  --paper-pink-bg: #fdf9f8;
+}
+
+.font-script-1 {
+  font-family: var(--font-script-1), cursive;
+}
+
+.font-script-2 {
+  font-family: var(--font-script-2), cursive;
+}
+
+.font-serif-wedding {
+  font-family: var(--font-serif), serif;
+}
+
+.bg-paper-texture {
+  background-color: #fdf9f8;
+  background-image: radial-gradient(rgba(173, 97, 109, 0.08) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.25); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.25); }
+  70% { transform: scale(1); }
+}
+
+.animate-heartbeat {
+  animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+@keyframes filmScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-film-scroll {
+  display: flex;
+  width: max-content;
+  animation: filmScroll 22s linear infinite;
+}
+
+.animate-film-scroll:hover {
+  animation-play-state: paused;
+}
+
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 10px,
+    #fbf8f4 10px,
+    #fbf8f4 20px
+  );
+}

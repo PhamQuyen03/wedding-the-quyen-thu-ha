@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Logo chữ lồng Q và H">
+  <defs>
+    <linearGradient id="qhGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5c88f" />
+      <stop offset="50%" stop-color="#c5994d" />
+      <stop offset="100%" stop-color="#dfbe7e" />
+    </linearGradient>
+    <linearGradient id="qhBurgundy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e121c" />
+      <stop offset="100%" stop-color="#6b050c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer crest rings -->
+  <circle cx="80" cy="80" r="72" stroke="url(#qhGold)" stroke-width="1.6" />
+  <circle cx="80" cy="80" r="65" stroke="#83040d" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2.5 3.5" />
+  <circle cx="80" cy="80" r="59" stroke="#83040d" stroke-opacity="0.22" stroke-width="0.9" />
+
+  <!-- Subtle cardinal diamonds -->
+  <polygon points="80,4 83.5,8 80,12 76.5,8" fill="url(#qhGold)" />
+  <polygon points="80,148 83.5,152 80,156 76.5,152" fill="url(#qhGold)" />
+  <polygon points="4,80 8,76.5 12,80 8,83.5" fill="url(#qhGold)" />
+  <polygon points="148,80 152,76.5 156,80 152,83.5" fill="url(#qhGold)" />
+
+  <!-- Top botanical sprig -->
+  <path d="M64 25 C71 21, 76 23, 80 28 C84 23, 89 21, 96 25" stroke="url(#qhGold)" stroke-width="1.2" stroke-linecap="round" fill="none" />
+  <circle cx="80" cy="23" r="1.8" fill="#83040d" />
+
+  <!-- Bottom botanical sprig -->
+  <path d="M64 135 C71 139, 76 137, 80 132 C84 137, 89 139, 96 135" stroke="url(#qhGold)" stroke-width="1.2" stroke-linecap="round" fill="none" />
+  <circle cx="80" cy="137" r="1.8" fill="#83040d" />
+
+  <!-- Intertwined Q & H monogram -->
+  <text
+    x="57"
+    y="94"
+    text-anchor="middle"
+    fill="url(#qhBurgundy)"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="56"
+    font-weight="600"
+  >Q</text>
+
+  <text
+    x="81"
+    y="102"
+    text-anchor="middle"
+    fill="url(#qhGold)"
+    font-family="'Great Vibes', 'Cormorant Garamond', Georgia, serif"
+    font-size="28"
+    font-style="italic"
+  >&amp;</text>
+
+  <text
+    x="105"
+    y="98"
+    text-anchor="middle"
+    fill="url(#qhBurgundy)"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="56"
+    font-weight="600"
+  >H</text>
+
+  <!-- Subtle bottom date/wedding flourish -->
+  <line x1="56" y1="117" x2="104" y2="117" stroke="url(#qhGold)" stroke-width="0.9" stroke-opacity="0.8" />
+</svg>
