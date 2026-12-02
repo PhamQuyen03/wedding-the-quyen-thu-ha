@@ -16,6 +16,7 @@ import {
 import { WEDDING_DATA_PINK } from "@/data/weddingDataPink";
 import TemplateSwitcher from "@/components/TemplateSwitcher";
 import OpeningSidesPink from "@/components/OpeningSidesPink";
+import { useSideFilter, matchesSideFilter } from "@/lib/useSideFilter";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 28 },
@@ -55,6 +56,10 @@ export default function WeddingCardPink() {
 
   const [giftOpen, setGiftOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const sideFilter = useSideFilter();
+  const visibleEvents = WEDDING_DATA_PINK.ceremony.events.filter((ev) =>
+    matchesSideFilter(ev.id, sideFilter)
+  );
 
   useEffect(() => {
     if (!isCardOpened) {
@@ -351,7 +356,7 @@ export default function WeddingCardPink() {
 
           {/* Event Boxes: Nhà gái & Nhà trai */}
           <div className="mt-8 flex flex-col gap-6">
-            {WEDDING_DATA_PINK.ceremony.events.map((ev) => (
+            {visibleEvents.map((ev) => (
               <motion.div
                 key={ev.id}
                 variants={fadeInUp}

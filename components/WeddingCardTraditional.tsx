@@ -16,6 +16,7 @@ import {
 import { WEDDING_DATA_TRADITIONAL } from "@/data/weddingDataTraditional";
 import OpeningSidesCenter from "@/components/OpeningSidesCenter";
 import TemplateSwitcher from "@/components/TemplateSwitcher";
+import { useSideFilter, matchesSideFilter } from "@/lib/useSideFilter";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 28 },
@@ -56,6 +57,10 @@ export default function WeddingCardTraditional() {
   const [giftOpen, setGiftOpen] = useState(false);
   const [sliderIdx, setSliderIdx] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const sideFilter = useSideFilter();
+  const visibleEvents = WEDDING_DATA_TRADITIONAL.ceremony.events.filter((ev) =>
+    matchesSideFilter(ev.id, sideFilter)
+  );
 
   useEffect(() => {
     if (!isCardOpened) {
@@ -359,7 +364,7 @@ export default function WeddingCardTraditional() {
 
           {/* Event Box Nhà trai & Nhà gái */}
           <div className="mt-9 flex flex-col gap-6">
-            {WEDDING_DATA_TRADITIONAL.ceremony.events.map((ev) => (
+            {visibleEvents.map((ev) => (
               <motion.div
                 key={ev.id}
                 variants={fadeInUp}
@@ -527,65 +532,7 @@ export default function WeddingCardTraditional() {
           </div>
         </section>
 
-        {/* ================= 4. ĐỊA ĐIỂM TỔ CHỨC + GOOGLE MAPS IFRAME ================= */}
-        <section className="py-14 px-5 text-center bg-[#fdf7f0]">
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <div className="w-12 h-12 rounded-full bg-[#9c302d]/10 text-[#9c302d] flex items-center justify-center mx-auto mb-3 animate-pulse">
-              <MapPin className="w-6 h-6" />
-            </div>
-            <h2 className="font-serif-wedding text-2xl font-bold uppercase tracking-[0.14em] text-[#9c302d]">
-              {WEDDING_DATA_TRADITIONAL.location.title}
-            </h2>
-
-            <div className="mt-6 flex flex-col gap-6">
-              {WEDDING_DATA_TRADITIONAL.location.venues.map((v) => (
-                <div
-                  key={v.id}
-                  className="rounded-2xl bg-[#fbf6f0] border border-[#9c302d]/15 p-5"
-                >
-                  <div className="text-lg font-bold text-neutral-900">
-                    {v.venue}
-                  </div>
-                  <div className="mt-1 text-sm text-neutral-700">
-                    {v.address}
-                  </div>
-                  <div className="mt-4">
-                    <a
-                      href={v.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-[#9c302d] hover:bg-[#7f2320] text-white text-sm font-medium px-6 py-2 rounded-full shadow-sm transition"
-                    >
-                      <MapPin className="w-4 h-4" />
-                      Xem chỉ đường
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Nhúng Google Maps iframe */}
-            <div className="mt-6 rounded-2xl overflow-hidden shadow-md border border-[#9c302d]/20 bg-neutral-100">
-              <iframe
-                src={WEDDING_DATA_TRADITIONAL.location.embedUrl}
-                width="100%"
-                height="260"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Bản đồ địa điểm tổ chức"
-              />
-            </div>
-          </motion.div>
-        </section>
-
-        {/* ================= 5. ALBUM HÌNH CƯỚI (SLIDER / CAROUSEL) ================= */}
+        {/* ================= 4. ALBUM HÌNH CƯỚI (SLIDER / CAROUSEL) ================= */}
         <section className="py-14 px-5 bg-[#f6ece0] text-center">
           <h2 className="font-script-1 text-5xl text-[#9c302d]">
             Album hình cưới

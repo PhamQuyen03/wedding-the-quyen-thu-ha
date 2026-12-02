@@ -16,6 +16,7 @@ import { WEDDING_DATA } from "@/data/weddingData";
 import OpeningSides from "@/components/OpeningSides";
 import TemplateSwitcher from "@/components/TemplateSwitcher";
 import WeddingMonogram from "@/components/WeddingMonogram";
+import { useSideFilter, matchesSideFilter } from "@/lib/useSideFilter";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 32 },
@@ -55,6 +56,10 @@ export default function WeddingCard() {
 
   const [giftOpen, setGiftOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const sideFilter = useSideFilter();
+  const visibleEvents = WEDDING_DATA.events.filter((ev) =>
+    matchesSideFilter(ev.id, sideFilter)
+  );
 
   useEffect(() => {
     if (!isCardOpened) {
@@ -324,7 +329,7 @@ export default function WeddingCard() {
           </motion.div>
 
           <div className="space-y-8 mt-8">
-            {WEDDING_DATA.events.map((ev, index) => (
+            {visibleEvents.map((ev, index) => (
               <React.Fragment key={ev.id}>
                 <motion.div
                   variants={fadeInUp}
@@ -398,7 +403,7 @@ export default function WeddingCard() {
                   </div>
                 </motion.div>
 
-                {index === 0 && (
+                {index < visibleEvents.length - 1 && (
                   <div className="w-24 h-px bg-[#83040d]/30 mx-auto" />
                 )}
               </React.Fragment>
