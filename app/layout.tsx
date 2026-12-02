@@ -3,7 +3,7 @@ import "./globals.css";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://wedding-the-quyen-thu-ha-phamquyen03s-projects.vercel.app";
+  "https://wedding-the-quyen-thu-ha.vercel.app";
 
 const WEDDING_TITLE = "Thiệp Mời Cưới Thế Quyền ♥ Thu Hà | 21.02.2027";
 const WEDDING_DESCRIPTION =
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: WEDDING_DESCRIPTION,
     images: [
       {
-        url: "/og-thumb.jpg",
+        url: "/og-thumb.jpeg",
         width: 1376,
         height: 768,
         alt: "Thiệp mời cưới Phạm Thế Quyền & Phạm Thu Hà - 21.02.2027",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: WEDDING_TITLE,
     description: WEDDING_DESCRIPTION,
-    images: ["/og-thumb.jpg"],
+    images: ["/og-thumb.jpeg"],
   },
 };
 
